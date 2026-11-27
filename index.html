@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tribal Uddan — Learning & Competitive Exam Platform</title>
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<!-- AUTHENTICATION -->
+<div id="authScreen" class="auth">
+  <div class="auth-card">
+    <div class="auth-hero">
+      <div class="brand"><span class="brand-icon">🌿</span><div><h1>Tribal Uddan</h1><small>Learn • Prepare • Build Your Future</small></div></div>
+      <h2>Your preparation, organised in one place.</h2>
+      <p>Choose your competitive exam, learn from resources, practise with quizzes and tests, revise topics and track your real progress.</p>
+      <div class="feature-pills"><span>📚 Courses</span><span>🎥 Video Classes</span><span>📝 Practice</span><span>📊 Progress</span></div>
+    </div>
+    <div class="auth-form">
+      <div class="tabs"><button id="registerTab" class="active" onclick="switchAuth('register')">Register</button><button id="loginTab" onclick="switchAuth('login')">Login</button></div>
+      <form id="registerForm" onsubmit="registerUser(event)">
+        <div class="field"><label>Student Name</label><input id="regName" required placeholder="Enter your full name"></div>
+        <div class="field"><label>Email</label><input id="regEmail" type="email" required placeholder="student@example.com"></div>
+        <div class="field"><label>Password</label><input id="regPassword" type="password" minlength="4" required placeholder="Create a password"></div>
+        <div class="field"><label>Target Competitive Exam</label><select id="regExam" required></select></div>
+        <div id="regError" class="form-error"></div>
+        <button class="btn primary" style="width:100%">Create Student Account</button>
+      </form>
+      <form id="loginForm" class="hidden" onsubmit="loginUser(event)">
+        <div class="field"><label>Email</label><input id="loginEmail" type="email" required placeholder="Registered email"></div>
+        <div class="field"><label>Password</label><input id="loginPassword" type="password" required placeholder="Password"></div>
+        <div id="loginError" class="form-error"></div>
+        <button class="btn primary" style="width:100%">Login to Tribal Uddan</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app" class="app hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="side-brand"><div class="brand"><span class="brand-icon">🌿</span><div><h2>Tribal Uddan</h2><small>Learn • Prepare • Build</small></div></div></div>
+    <nav class="menu">
+      <div class="menu-title">Main</div>
+      <button class="menu-item active" data-page="homePage" onclick="showPage('homePage')"><span class="mi">🏠</span>Home</button>
+      <button class="menu-item" data-page="coursePage" onclick="showPage('coursePage')"><span class="mi">📚</span>Course</button>
+      <div class="menu-title">Learn</div>
+      <button class="menu-item" data-page="learnPage" onclick="showPage('learnPage')"><span class="mi">📖</span>Study Materials</button>
+      <button class="menu-item" data-page="videoPage" onclick="showPage('videoPage')"><span class="mi">🎥</span>Video Classes</button>
+      <button class="menu-item" data-page="linksPage" onclick="showPage('linksPage')"><span class="mi">🔗</span>Online Study Links</button>
+      <div class="menu-title">Practice</div>
+      <button class="menu-item" data-page="quizPage" onclick="startQuiz()"><span class="mi">🧠</span>Daily Quiz</button>
+      <button class="menu-item" data-page="weekendPage" onclick="showPage('weekendPage')"><span class="mi">📅</span>Weekend Practice</button>
+      <button class="menu-item" data-page="mockPage" onclick="showPage('mockPage')"><span class="mi">📝</span>Mock Tests</button>
+      <button class="menu-item" data-page="pyqPage" onclick="showPage('pyqPage')"><span class="mi">📜</span>Previous Year Questions</button>
+      <div class="menu-title">Revise</div>
+      <button class="menu-item" data-page="revisePage" onclick="showPage('revisePage')"><span class="mi">🔄</span>Topic Flowcharts</button>
+      <div class="menu-title">Track</div>
+      <button class="menu-item" data-page="progressPage" onclick="showPage('progressPage')"><span class="mi">📊</span>My Progress</button>
+      <button class="menu-item" data-page="assistantPage" onclick="showPage('assistantPage')"><span class="mi">⚡</span>My API Assistant</button>
+      <button class="menu-item" data-page="certPage" onclick="showPage('certPage')"><span class="mi">🏆</span>Certificates</button>
+      <button class="menu-item" data-page="profilePage" onclick="showPage('profilePage')"><span class="mi">👤</span>Profile</button>
+      <button class="menu-item" data-page="noticePage" onclick="showPage('noticePage')"><span class="mi">🔔</span>Notifications</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+      <div class="search"><span>🔎</span><input id="globalSearch" oninput="globalSearch()" placeholder="Search courses, subjects, resources..."></div>
+      <div class="top-actions">
+        <span class="top-icon" onclick="showPage('noticePage')">🔔<span class="dot" id="noticeCount">3</span></span>
+        <span class="top-icon" onclick="toggleTheme()">🌙</span>
+        <span id="clock" class="clock"></span>
+        <div class="profile-mini" onclick="toggleProfileMenu()"><div id="topAvatar" class="avatar">T</div><div><strong id="topName">Student</strong><small id="topExam">Student</small></div><span>⌄</span></div>
+      </div>
+      <div id="profileDropdown" class="profile-dropdown hidden">
+        <button onclick="showPage('profilePage');toggleProfileMenu()">✏️ Edit Profile</button>
+        <button onclick="logoutUser()">🚪 Logout</button>
+      </div>
+    </header>
+
+    <!-- HOME -->
+    <section id="homePage" class="page active">
+      <div class="welcome"><div class="welcome-content"><small>WELCOME BACK, <span id="welcomeName">STUDENT</span>!</small><h1>Your journey towards a brighter future starts here.</h1><p>Learn, practise, revise and track your preparation with Tribal Uddan.</p><div class="exam-box"><div style="font-size:30px">🎯</div><div class="exam-info"><small>Target Exam</small><strong id="homeExam">Not selected</strong></div><div class="progress-area"><div class="progress-label"><span>Exam Preparation</span><strong id="homeProgress">0%</strong></div><div class="progress-bar"><div id="homeProgressFill" class="fill" style="width:0"></div></div></div><button class="btn primary" onclick="showPage('coursePage')">Continue</button></div></div></div>
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-icon">📚</div><div><h3 id="statCourses">0</h3><p>Courses Enrolled</p></div></div>
+        <div class="stat"><div class="stat-icon">📝</div><div><h3 id="statTests">0</h3><p>Tests Completed</p></div></div>
+        <div class="stat"><div class="stat-icon">🏅</div><div><h3 id="statBadges">0</h3><p>Achievements</p></div></div>
+        <div class="stat"><div class="stat-icon">🏆</div><div><h3 id="statCertificates">0</h3><p>Certificates</p></div></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="card-head"><div><h2>Today's Challenge</h2><small>Small daily actions build consistency.</small></div><button class="btn secondary" onclick="showPage('quizPage');loadQuiz()">Start Quiz</button></div><div class="challenge-grid"><div class="challenge">📰<b>Current Affairs</b><small>5 questions</small></div><div class="challenge">📚<b>General Studies</b><small>10 questions</small></div><div class="challenge">➗<b>Aptitude</b><small>5 questions</small></div></div></div>
+        <div class="card motivation"><h2>Keep going 🌱</h2><p id="motivationText">Your progress grows every time you complete a lesson, answer a question or revise a topic.</p></div>
+      </div>
+      <div class="card" style="margin-top:20px"><div class="card-head"><div><h2>Continue Learning</h2><small>Courses are automatically classified by progress.</small></div><button class="btn outline" onclick="showPage('coursePage')">View Courses</button></div><div id="homeCourses" class="course-grid"></div></div>
+      <div class="quick-grid">
+        <div class="quick-card" onclick="showPage('coursePage')"><div style="font-size:27px">🎯</div><h3>Exam Explorer</h3><p>View your exam and syllabus.</p></div>
+        <div class="quick-card" onclick="showPage('learnPage')"><div style="font-size:27px">📄</div><h3>Study Materials</h3><p>Open PDFs and reference notes.</p></div>
+        <div class="quick-card" onclick="showPage('mockPage')"><div style="font-size:27px">📝</div><h3>Mock Tests</h3><p>Test yourself and record results.</p></div>
+        <div class="quick-card" onclick="showPage('assistantPage')"><div style="font-size:27px">⚡</div><h3>My API Assistant</h3><p>Connect your own study API.</p></div>
+      </div>
+    </section>
+
+    <!-- COURSE -->
+    <section id="coursePage" class="page">
+      <div class="section-title"><h1>Competitive Exam Course</h1><p id="courseSubtitle">Select your preparation area and follow the learning path.</p></div>
+      <div class="toolbar"><select id="examSelector" onchange="changeExam(this.value)"></select><input id="courseFilter" oninput="renderCourses()" placeholder="Search course or subject"></div>
+      <div id="courseGrid" class="course-grid"></div>
+      <div id="syllabusBox" class="syllabus"></div>
+    </section>
+
+    <!-- LEARN -->
+    <section id="learnPage" class="page"><div class="section-title"><h1>Study Materials</h1><p>PDF notes, uploaded offline files and reference material.</p></div><div class="toolbar"><input id="resourceSearch" oninput="renderResources('notes')" placeholder="Search study material"><label class="btn secondary" style="display:inline-flex;align-items:center;gap:6px">⬆ Upload PDF<input id="pdfUpload" type="file" accept="application/pdf" multiple hidden onchange="uploadPDFs(event)"></label></div><div id="notesGrid" class="resource-grid"></div></section>
+    <section id="videoPage" class="page"><div class="section-title"><h1>Video Reference Classes</h1><p>Open the supplied reference classes in a new tab.</p></div><div id="videoGrid" class="resource-grid"></div></section>
+    <section id="linksPage" class="page"><div class="section-title"><h1>Online Study Links</h1><p>Useful websites and practice resources.</p></div><div id="linksGrid" class="resource-grid"></div></section>
+
+    <!-- QUIZ -->
+    <section id="quizPage" class="page"><div class="section-title"><h1>Daily Quiz</h1><p>Your answers and score are stored for progress tracking.</p></div><div id="quizBox" class="quiz-box"></div></section>
+    <section id="weekendPage" class="page"><div class="section-title"><h1>Weekend Practice</h1><p>A longer mixed practice session for revision.</p></div><div class="feature-grid"><div class="feature"><div class="big">🧠</div><h2>Mixed Revision</h2><p>Attempt a mixed set from General Studies, Polity, History and Aptitude.</p><button class="btn primary" onclick="startPractice('weekend')">Start Weekend Set</button></div><div class="feature"><div class="big">📈</div><h2>Review Performance</h2><p>After submission, your result is saved in My Progress.</p><button class="btn outline" onclick="showPage('progressPage')">Open Progress</button></div><div class="feature"><div class="big">🔄</div><h2>Revise Mistakes</h2><p>Use the revision flowcharts and repeat topics you found difficult.</p><button class="btn secondary" onclick="showPage('revisePage')">Revise Topics</button></div></div><div id="weekendQuiz" style="margin-top:20px"></div></section>
+    <section id="mockPage" class="page"><div class="section-title"><h1>Mock Tests</h1><p>Complete a timed mock and save your score automatically.</p></div><div class="feature-grid"><div class="feature"><div class="big">⏱️</div><h2>Mini Mock Test</h2><p>10 questions • 10 minutes • mixed subjects.</p><button class="btn primary" onclick="startMock()">Start Mock Test</button></div><div class="feature"><div class="big">📊</div><h2>Previous Results</h2><p id="mockSummary">No mock test completed yet.</p><button class="btn outline" onclick="showPage('progressPage')">See Analytics</button></div><div class="feature"><div class="big">📜</div><h2>Previous Year Questions</h2><p>Open the linked previous-year-paper resource.</p><button class="btn secondary" onclick="showPage('pyqPage')">Open PYQs</button></div></div><div id="mockArea" style="margin-top:20px"></div></section>
+    <section id="pyqPage" class="page"><div class="section-title"><h1>Previous Year Questions</h1><p>Use the linked PYQ collection as your external practice source.</p></div><div id="pyqGrid" class="resource-grid"></div></section>
+
+    <!-- REVISE -->
+    <section id="revisePage" class="page"><div class="section-title"><h1>Topic Flowcharts & Quick Revision</h1><p>Revise the topics connected to your selected exam.</p></div><div id="revisionGrid" class="feature-grid"></div></section>
+
+    <!-- PROGRESS -->
+    <section id="progressPage" class="page"><div class="section-title"><h1>My Progress</h1><p>Charts below are generated from your stored lessons, quizzes and mock tests.</p></div><div class="grid2"><div class="chart-wrap"><div class="card-head"><h2>Course-wise Progress</h2></div><div id="courseChart" class="chart"></div></div><div class="chart-wrap"><div class="card-head"><h2>Quiz Performance</h2></div><div id="quizChart" class="chart"></div></div></div><div class="grid2"><div class="card"><div class="card-head"><h2>Learning Completion</h2></div><div id="progressList" class="progress-list"></div></div><div class="card"><div class="card-head"><h2>Completed vs Pending</h2></div><div id="completionChart" class="chart"></div></div></div><div class="card" style="margin-top:20px"><div class="card-head"><h2>Activity Over Time</h2></div><div id="activityChart" class="chart"></div></div></section>
+
+    <!-- API ASSISTANT -->
+    <section><h2>🤖 Ask Your Study Question</h2><p>Search a study topic and get a summary from Wikipedia.</p><form id="wikiSearchForm" class="wiki-search-form"><label class="visually-hidden" for="wikiQuestion">Study question</label><input type="search" id="wikiQuestion" placeholder="Ask anything here..." autocomplete="off"><button class="btn primary" id="wikiSearchButton" type="submit">🔍 Ask</button></form><div id="wikiStatus" class="wiki-status" role="status" aria-live="polite"></div><div id="wikiAnswer" class="wiki-result hidden"></div></div><div class="card" style="margin-top:20px"><h3>Expected request</h3><p style="font-size:12px;color:var(--muted);margin-top:7px">POST JSON: <code>{"question":"...","student":"...","exam":"..."}</code>. Your API should return JSON such as <code>{"answer":"..."}</code>.</p></div></section>
+
+    <!-- CERTIFICATES -->
+    <section id="certPage" class="page"><div class="section-title"><h1>Certificates & Achievements</h1><p>Completion records generated from your actual learning activity.</p></div><div id="certificateArea" class="feature-grid"></div></section>
+
+    <!-- PROFILE -->
+    <section id="profilePage" class="page"><div class="section-title"><h1>Edit Profile</h1><p>Update the registered student information stored in this browser.</p></div><div class="profile-card"><div id="bigAvatar" class="big-avatar">T</div><div class="profile-details" style="flex:1"><div class="field"><label>Student Name</label><input id="profileName"></div><div class="field"><label>Email</label><input id="profileEmail" type="email" disabled></div><div class="field"><label>Target Exam</label><select id="profileExam"></select></div><button class="btn primary" onclick="saveProfile()">Save Profile</button></div></div></section>
+
+    <!-- NOTIFICATIONS -->
+    <section id="noticePage" class="page"><div class="section-title"><h1>Notifications</h1><p>Important updates from your own learning activity.</p></div><div id="notifications"></div></section>
+  </main>
+</div>
+
+<div id="modal" class="modal-backdrop"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Details</h2><button class="modal-close" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
